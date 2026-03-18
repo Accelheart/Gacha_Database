@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Gacha DB UI</title>
+  <style>
+    body { font-family: Arial; margin: 30px; }
+    .card { border: 1px solid #ccc; padding: 14px; border-radius: 10px; margin: 10px 0; }
+    a { text-decoration: none; }
+    button { padding: 10px 12px; border-radius: 8px; border: 1px solid #333; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Gacha Database Queries</h1>
+  <p>Click a query to run it and view results.</p>
+
+  {% for qid, q in queries.items() %}
+    <div class="card">
+      <h3>{{ q.title }}</h3>
+      <a href="/run?qid={{ qid }}">
+        <button>Run Query</button>
+      </a>
+    </div>
+  {% endfor %}
+</body>
+</html>
